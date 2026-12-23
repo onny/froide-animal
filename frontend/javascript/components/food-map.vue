@@ -626,7 +626,7 @@ export default {
       return this.$refs.map.leafletObject
     },
     mapStyle() {
-      const style = this.colorMode === 'dark' ? 'dark' : 'liberty'
+      const style = this.colorMode === 'dark' ? 'dark' : 'positron'
       return `https://tiles.openfreemap.org/styles/${style}`
     },
     currentUrl() {
@@ -1077,11 +1077,53 @@ export default {
         marker.icon = this.getIcon(marker)
       }
     },
+    fetchVenueDetail(venue) {
+      if (!venue.ident || venue.full || venue.detailFetching) {
+        return
+      }
+      venue.detailFetching = true
+      if (!venue.address || this.isCoordinateAddress(venue.address)) {
+        venue.addressLoading = true
+      }
+      const params = new URLSearchParams({
+        lat: venue.lat,
+        lng: venue.lng,
+        name: venue.name || '',
+        address: venue.address || ''
+      })
+      if (venue.housenumber) {
+        params.set('housenumber', venue.housenumber)
+      }
+      if (venue.city) {
+        params.set('city', venue.city)
+      }
+      window
+        .fetch(`/api/v1/venue/${venue.ident}/?${params.toString()}`)
+        .then((response) => response.json())
+        .then((data) => {
+          venue.detailFetching = false
+          if (data && data.result) {
+            this.detailFetched(data.result)
+          } else {
+            venue.addressLoading = false
+          }
+        })
+        .catch(() => {
+          venue.detailFetching = false
+          venue.addressLoading = false
+        })
+    },
+    isCoordinateAddress(address) {
+      return /^-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?$/.test(
+        (address || '').trim()
+      )
+    },
     markerClick(marker, pan) {
       this.clearSelected()
       if (pan) {
         this.map.panTo(marker.position)
       }
+      this.fetchVenueDetail(marker)
       this.selectedVenueId = marker.id
       if (!this.stacked) {
         const sidebarId = 'sidebar-' + marker.id
@@ -1242,10 +1284,13 @@ export default {
         if (f.ident === data.ident) {
           f.requests = data.requests
           f.address = data.address
+          f.housenumber = data.housenumber
           f.publicbody = data.publicbody
           f.makeRequestURL = data.makeRequestURL
           f.userRequestCount = data.userRequestCount
           f.icon = this.getIcon(data)
+          f.addressLoading = false
+          f.detailFetching = false
           f.full = true
           f.authority_cooperative = data.authority_cooperative || false
           f.authority_title = data.authority_title || ''

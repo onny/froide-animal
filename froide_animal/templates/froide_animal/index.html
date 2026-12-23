@@ -51,6 +51,31 @@
 {% endblock %}
 
 {% block main %}
+  {% if not embed %}
+  <div class="row justify-content-center cms-row food-intro align-items-center">
+    <div class="col-md-4 pt-4 pt-md-0 text-center">
+      <img src="{% static 'animal/icons/froide-animal-logo.svg' %}" alt="Froide Animal" class="food-intro-logo">
+    </div>
+    <div class="col-md-8 pt-4 pt-md-0">
+      <h2 class="mt-3 text-center">Wie werden Tiere in Ihrer Region gehalten?</h2>
+      <div class="row justify-content-center cms-row">
+        <div class="col-md-4 pt-4 pt-md-0">
+          <h4>1. Betrieb finden</h4>
+          <p class="small">Suchen Sie einen landwirtschaftlichen Betrieb, ein Tierheim oder eine Tierpension auf der Karte oder per Suche aus.</p>
+        </div>
+        <div class="col-md-4 pt-4 pt-md-0">
+          <h4>2. Anfragen</h4>
+          <p class="small">Füllen Sie das Formular aus, um die zuständige Veterinär- oder Verbraucherschutzbehörde anzufragen. Die Anfrage wird veröffentlicht.</p>
+        </div>
+        <div class="col-md-4 pt-4 pt-md-0">
+          <h4>3. Ergebnisse</h4>
+          <p class="small">Sie erhalten innerhalb weniger Wochen die Ergebnisse der tierschutzrechtlichen Betriebsüberprüfungen zugesendet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   {% csrf_token %}
   <food-map
     id="food-component"

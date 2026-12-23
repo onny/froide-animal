@@ -49,6 +49,7 @@ def index(request, base_template="froide_animal/base.html", embed=False):
 
     context = {
         "base_template": base_template,
+        "embed": embed,
         "config": json.dumps(get_food_map_config(request, embed)),
         "request_form": fake_make_request_view.get_form(),
         "user_form": fake_make_request_view.get_user_form(),

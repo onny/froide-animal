@@ -8,7 +8,9 @@ const FoodDetailMixin = {
             data.lng
           }&name=${encodeURIComponent(data.name)}&address=${encodeURIComponent(
             data.address
-          )}&city=${data.city ? encodeURIComponent(data.city) : ''}`
+          )}&housenumber=${
+            data.housenumber ? encodeURIComponent(data.housenumber) : ''
+          }&city=${data.city ? encodeURIComponent(data.city) : ''}`
         )
         .then((response) => {
           return response.json()

@@ -35,6 +35,7 @@ class VenueSerializer(serializers.Serializer):
     lng = serializers.FloatField(required=False)
     name = serializers.CharField(required=False)
     address = serializers.CharField(required=False)
+    housenumber = serializers.CharField(required=False)
     city = serializers.CharField(required=False)
     image = serializers.CharField(required=False)
     url = serializers.CharField(required=False)
@@ -143,6 +144,7 @@ class VenueViewSet(viewsets.ViewSet):
                 info={
                     "name": name,
                     "address": address,
+                    "housenumber": request.GET.get("housenumber", ""),
                     "city": request.GET.get("city"),
                     "lat": lat,
                     "lng": lng,

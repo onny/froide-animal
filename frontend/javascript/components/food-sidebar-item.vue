@@ -29,7 +29,9 @@
             </h5>
             <div v-else class="venue-name-dummy dummy dummy-blinker"></div>
 
-            <p v-if="data.address" class="venue-address">{{ data.address }}</p>
+            <p v-if="data.address || data.addressLoading" class="venue-address">
+              {{ data.addressLoading ? 'Adresse wird geladen …' : data.address }}
+            </p>
             <div
               v-else-if="isDummy"
               class="venue-address-dummy dummy dummy-blinker"></div>

@@ -33,6 +33,8 @@ logger = logging.getLogger(__name__)
 
 CITY_RE = re.compile(r"\d{5} ([\w -]+)")
 CITY2_RE = re.compile(r", ([\w -]+)$")
+HOUSENUMBER_RE = re.compile(r"(?:^|[\s,])(\d+[A-Za-z]?(?:[-/]\d+[A-Za-z]?)?)(?=$|[\s,])")
+COORDINATE_RE = re.compile(r"^-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?$")
 
 TITLE_RE = re.compile(r"Kontrollbericht (?:für|zu) ([^,]+)(?:, ([\w -]+))?$")
 PLZ_RE = re.compile(r"(\d{5}) ([\w -]+)")
@@ -120,6 +122,22 @@ def is_address_bad(addr):
     return CITY_RE.search(addr) is None
 
 
+def has_housenumber(place):
+    hn = (place.get("housenumber") or "").strip()
+    if hn and hn[0].isdigit():
+        return True
+    address = (place.get("address") or "").strip()
+    if not address or COORDINATE_RE.match(address):
+        return False
+    for line in address.splitlines():
+        line = line.strip()
+        if re.match(r"^\d{5}\s", line):
+            continue
+        if HOUSENUMBER_RE.search(line):
+            return True
+    return False
+
+
 def get_city(place):
     if place.get("city"):
         return place["city"]
@@ -148,6 +166,8 @@ def make_request_url(place, publicbody):
         subject = subject[:250] + "..."
     name = place.get("name") or "Landwirtschaftlicher Betrieb"
     address = place.get("address") or ""
+    if COORDINATE_RE.match(address.strip()):
+        address = ""
     lat = place.get("lat")
     lng = place.get("lng")
     coordinate_text = (
@@ -156,7 +176,7 @@ def make_request_url(place, publicbody):
     address_lines = []
     if address:
         address_lines.append(address)
-    if not place.get("housenumber") and coordinate_text:
+    if not has_housenumber(place) and coordinate_text:
         if not address or address == coordinate_text:
             address_lines = [f"Lat/Lon: {coordinate_text}"]
         else:

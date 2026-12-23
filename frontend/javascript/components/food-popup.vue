@@ -3,7 +3,9 @@
     <div class="row">
       <div class="col-12">
         <h4 class="venue-name">{{ data.name }}</h4>
-        <p class="venue-address">{{ data.address }}</p>
+        <p class="venue-address">
+          {{ data.addressLoading ? 'Adresse wird geladen …' : data.address }}
+        </p>
       </div>
     </div>
     <div class="row">

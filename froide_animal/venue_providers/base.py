@@ -86,6 +86,8 @@ class BaseVenueProvider(object):
             try:
                 place["name"] = info["name"]
                 place["address"] = info["address"]
+                if info.get("housenumber"):
+                    place["housenumber"] = info["housenumber"]
                 place["lat"] = info["lat"]
                 place["lng"] = info["lng"]
                 place["city"] = get_city(place)

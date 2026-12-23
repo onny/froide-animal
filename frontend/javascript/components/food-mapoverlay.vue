@@ -22,7 +22,9 @@
         </div>
         <div class="row">
           <div class="col-12">
-            <p class="venue-address">{{ data.address }}</p>
+            <p class="venue-address">
+              {{ data.addressLoading ? 'Adresse wird geladen …' : data.address }}
+            </p>
             <div class="clearfix mt-3">
               <div v-if="hasRequest" class="request-status">
                 <p :class="requestColor">
