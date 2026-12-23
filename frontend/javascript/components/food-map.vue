@@ -636,7 +636,7 @@ export default {
     tileUrl() {
       return `https://{s}.basemaps.cartocdn.com/rastertiles/${
         this.colorMode
-      }_all/{z}/{x}/{y}}${L.Browser.retina ? '@2x' : ''}.png?key=cb1_2n7i_1_5aa3a7088d21f7ccc61aaf96`
+      }_all/{z}/{x}/{y}${L.Browser.retina ? '@2x' : ''}.png?key=cb1_2n7i_1_5aa3a7088d21f7ccc61aaf96`
     },
     currentUrl() {
       let url = `${this.config.appUrl}?latlng=${this.center[0]},${this.center[1]}`

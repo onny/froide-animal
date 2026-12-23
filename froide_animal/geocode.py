@@ -4,7 +4,7 @@ import re
 from django.conf import settings
 from django.contrib.gis.geos import Point
 from froide.georegion.models import GeoRegion
-from geopy.geocoders import MapBox
+from geopy.geocoders import MapBox, Nominatim
 
 logger = logging.getLogger()
 
@@ -13,13 +13,18 @@ PLZ_RE = re.compile(r"^(\d{5})$")
 
 
 def get_geocoder():
-    return MapBox(api_key=MAPBOX_API_KEY)
+    if MAPBOX_API_KEY:
+        return MapBox(api_key=MAPBOX_API_KEY)
+    return Nominatim(user_agent="froide-animal")
 
 
 def run_geocode(search, country="DE"):
     geocoder = get_geocoder()
     try:
-        result = geocoder.geocode(search, country=country, language="de")
+        if MAPBOX_API_KEY:
+            result = geocoder.geocode(search, country=country, language="de")
+        else:
+            result = geocoder.geocode(search, language="de")
         if result is None:
             return None
         return (result.latitude, result.longitude), result.address
@@ -31,10 +36,27 @@ def run_geocode(search, country="DE"):
 def reverse_geocode(latlng: tuple[float, float]) -> dict[str, str] | None:
     geocoder = get_geocoder()
     try:
-        result = geocoder.reverse(latlng)
+        if MAPBOX_API_KEY:
+            result = geocoder.reverse(latlng, language="de")
+            if result is None:
+                return None
+            return result.raw
+        result = geocoder.reverse(latlng, language="de")
         if result is None:
             return None
-        return result.raw
+        address = result.raw.get("address", {})
+        return {
+            "text": address.get("road")
+            or address.get("pedestrian")
+            or address.get("footway")
+            or address.get("path"),
+            "postcode": address.get("postcode"),
+            "address": address.get("house_number"),
+            "place": address.get("city")
+            or address.get("town")
+            or address.get("village")
+            or address.get("municipality"),
+        }
     except Exception as e:
         logger.exception(e)
         return None
@@ -57,7 +79,9 @@ def geocode_plz(plz: str) -> tuple[Point, str] | tuple[None, None]:
 def geocode(q: str) -> tuple[Point, str] | tuple[None, None]:
     match = PLZ_RE.match(q.strip())
     if match:
-        return geocode_plz(match.group(1))
+        point, address = geocode_plz(match.group(1))
+        if point is not None:
+            return point, address
     result = run_geocode(q + ", Deutschland")
     if result is None:
         return None, None
