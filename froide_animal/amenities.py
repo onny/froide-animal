@@ -1,6 +1,7 @@
 ANIMAL_TOPICS = {
     "animal": [
         ["landuse", "farmyard"],
+        ["landuse", "farm"],
         ["place", "farm"],
         ["building", "farm"],
         ["building", "barn"],
@@ -10,7 +11,6 @@ ANIMAL_TOPICS = {
         ["building", "livestock"],
         ["amenity", "animal_shelter"],
         ["amenity", "animal_boarding"],
-        ["shop", "farm"],
     ],
 }
 
