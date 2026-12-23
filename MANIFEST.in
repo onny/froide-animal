@@ -1,0 +1,5 @@
+include README.md LICENSE package.json
+recursive-include froide_animal/templates *
+recursive-include froide_animal/static *
+recursive-include froide_animal/venue_providers/data *
+recursive-include frontend *

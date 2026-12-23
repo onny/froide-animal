@@ -1,0 +1,11 @@
+{% load markup %}
+{% if animal_authority_status %}
+
+<div class="alert {% if animal_authority_status.cooperative %}alert-info{% else %}alert-warning{% endif %}">
+  <h3>{{ animal_authority_status.title }}</h3>
+
+  {{ animal_authority_status.description|markdown }}
+
+</div>
+
+{% endif %}

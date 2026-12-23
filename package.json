@@ -1,0 +1,40 @@
+{
+  "name": "froide_animal",
+  "version": "1.0.0",
+  "description": "Froide Animal",
+  "files": [
+    "frontend"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okfde/froide-animal.git"
+  },
+  "author": "Stefan Wehrmeyer",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/okfde/froide-animal/issues"
+  },
+  "homepage": "https://github.com/okfde/froide-animal#readme",
+  "devDependencies": {
+    "@okfde/eslint-config-froide": "^1.2.1",
+    "eslint": "^9.25.1",
+    "prettier": "^3.5.3",
+    "prettier-config-standard": "^7.0.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@turf/bbox": "^6.5.0",
+    "@vue-leaflet/vue-leaflet": "^0.10.1",
+    "leaflet": "^1.9.4",
+    "vue": "^3.2.47",
+    "vue3-slide-up-down": "^1.2.5"
+  },
+  "peerDependencies": {
+    "froide": "github:okfde/froide"
+  },
+  "prettier": "prettier-config-standard"
+}

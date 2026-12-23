@@ -1,0 +1,22 @@
+{% extends "froide_animal/base.html" %}
+
+{% load static %}
+
+{% block top_block %}{% endblock %}
+
+{% block body %}
+  {% csrf_token %}
+  <food-map
+    id="food-report"
+    >
+    <div class="text-center">
+      <h3>Anwendung wird geladen</h3>
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </food-map>
+
+  {% include "_frontend.html" with entry_point="foodreport.js" %}
+
+{% endblock %}

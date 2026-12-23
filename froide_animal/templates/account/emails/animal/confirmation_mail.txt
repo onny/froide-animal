@@ -1,0 +1,23 @@
+{% autoescape off %}Hallo {{ name }},
+
+danke, dass Sie eine Anfrage über das Projekt „Froide Animal“ von Froide Animal und FragDenStaat gestellt haben!
+
+Um Ihre Anfrage abzusenden, klicken Sie bitte auf den folgenden Bestätigungs-Link:
+
+
+{{ action_url }}
+
+----
+
+Wenn die Behörde per E-Mail antwortet, werden wir Sie darüber mit einer E-Mail informieren.
+Falls Sie eine Antwort per Post bekommen, loggen Sie sich doch bitte ein und laden Sie diese hoch, damit die Information auch für andere zugänglich wird.
+
+{% if password %}Wir haben für Sie ein zufälliges Passwort generiert. Sie können es nutzen, um sich einzuloggen und Ihre Anfragen zu bearbeiten.
+Ihr Passwort ist: {{ password }}
+
+Wir raten Ihnen, Ihr Passwort zu ändern.
+{% endif %}
+
+Viele Grüße
+FragDenStaat und Froide Animal
+{% endautoescape %}

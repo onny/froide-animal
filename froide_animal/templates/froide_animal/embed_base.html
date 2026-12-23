@@ -1,0 +1,18 @@
+{% extends "scaffold.html" %}
+{% load static %}
+
+{% block extra_head %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static 'animal/css/vue3-slide-up-down.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'animal/css/user-confirmation.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'animal/css/animal.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'animal/css/main.css' %}">
+{% endblock %}
+
+{% block body_tag %}
+  <main class="main" id="main">
+    {% block main %}{% endblock %}
+  </main>
+  <script type="module" src="{% static 'animal/animal.js' %}"></script>
+  <script type="module" src="{% static 'animal/main.js' %}"></script>
+{% endblock %}
