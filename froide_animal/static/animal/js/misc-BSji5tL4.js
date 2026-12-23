@@ -5,4 +5,3 @@
 `);n=[a[0],o,a[a.length-1]].join(`
 
 `)}return t.value=n,t},m=(e,t)=>{const n=new URLSearchParams(t);for(const[o,a]of n.entries()){const i=e.querySelector(`[name="${o}"]`);if(i){i instanceof HTMLInputElement&&i.type==="checkbox"?i.checked=!!a:(i instanceof HTMLInputElement||i instanceof HTMLSelectElement||i instanceof HTMLTextAreaElement)&&(i.value=a);const s=i.closest("details");s&&!s.open&&(s.open=!0)}}},l=e=>e.preventDefault();let r=!1;const y=e=>{e?r||(window.addEventListener("beforeunload",l),r=!0):window.removeEventListener("beforeunload",l)};export{h as a,f as b,g as c,m as d,y as g,c as s,u as t};
-//# sourceMappingURL=misc-BSji5tL4.js.map

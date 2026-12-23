@@ -1006,7 +1006,11 @@ export default {
             resultBounds.getSouthWest(),
             resultBounds.getNorthEast()
           ])
-        } else if ((this.query || this.onlyRequested) && options.queryStart) {
+        } else if (
+          (this.query || this.onlyRequested) &&
+          options.queryStart &&
+          resultCoordinates.length > 0
+        ) {
           this.map.fitBounds([
             resultBounds.getSouthWest(),
             resultBounds.getNorthEast()
