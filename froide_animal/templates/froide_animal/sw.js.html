@@ -4,17 +4,17 @@ var CACHE_NAME = 'froide-animal';
 var PRECACHE_FILES = [
   {% getfrontendfiles "main.js" as assets %}
   {% for block, output_list in assets %}{% for output in output_list %}'{{ output|safe }}',{% endfor %}{% endfor %}
-  {% getfrontendfiles "food.js" as assets %}
+  {% getfrontendfiles "animal.js" as assets %}
   {% for block, output_list in assets %}{% for output in output_list %}'{{ output|safe }}',{% endfor %}{% endfor %}
 ];
 
 var STATIC_FILES = PRECACHE_FILES.slice();
 STATIC_FILES = STATIC_FILES.concat([
-  '{% static "food/icons/favicon.ico" %}',
+  '{% static "animal/icons/favicon.ico" %}',
 
-  '{% static "food/icons/apple-touch-icon.png" %}',
-  '{% static "food/icons/favicon-32x32.png" %}',
-  '{% static "food/icons/favicon-16x16.png" %}',
+  '{% static "animal/icons/apple-touch-icon.png" %}',
+  '{% static "animal/icons/favicon-32x32.png" %}',
+  '{% static "animal/icons/favicon-16x16.png" %}',
 
   'https://media.frag-den-staat.de/files/media/thumbnails/23/15/2315a0d3-e795-4d62-a39f-1c6ad4577ee8/topf_secret.jpg__1140x0_q85_subject_location-1250%2C500_subsampling-2.jpg',
   'https://media.frag-den-staat.de/files/media/thumbnails/23/15/2315a0d3-e795-4d62-a39f-1c6ad4577ee8/topf_secret.jpg__940x0_q85_subject_location-1250%2C500_subsampling-2.jpg',

@@ -144,7 +144,7 @@ def make_request_url(place, publicbody):
 
 {q2}
 """.format(q1=Q1, q2=Q2, **place)
-    ref = ("food:%s" % place["ident"]).encode("utf-8")
+    ref = ("animal:%s" % place["ident"]).encode("utf-8")
     query = {
         "subject": subject.encode("utf-8"),
         "body": body.encode("utf-8"),
