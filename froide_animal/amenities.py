@@ -34,3 +34,12 @@ def category_func(tags):
         if value in ANIMAL_CATEGORIES:
             return ANIMAL_CATEGORIES[value]
     return tags.get("amenity") or tags.get("shop") or tags.get("tourism") or tags.get("government") or ""
+
+
+def configure(settings_module):
+    from configurations import pristinemethod
+
+    if not hasattr(settings_module, "AMENITY_TOPICS"):
+        settings_module.AMENITY_TOPICS = ANIMAL_TOPICS
+    if not hasattr(settings_module, "AMENITY_CATEGORY_FUNC"):
+        settings_module.AMENITY_CATEGORY_FUNC = pristinemethod(category_func)
