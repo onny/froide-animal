@@ -49,10 +49,13 @@ class Command(BaseCommand):
                 population=100000,
             )
 
-        category, _ = Category.objects.get_or_create(
-            slug="veterinarwesen",
-            defaults={"name": "Veterinärwesen", "is_topic": True},
-        )
+        category = Category.objects.filter(slug="veterinarwesen").first()
+        if category is None:
+            category = Category.add_root(
+                name="Veterinärwesen",
+                slug="veterinarwesen",
+                is_topic=True,
+            )
         jurisdiction, _ = Jurisdiction.objects.get_or_create(
             slug="demo-kommunal",
             defaults={"name": "Kommunalverwaltung", "region": region},
