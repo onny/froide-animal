@@ -55,6 +55,8 @@ def get_all_animal_control_agencies():
                 "Veterinärbehörden",
                 "Verbraucherschutz",
                 "Lebensmittelsicherheit",
+                "Lebensmittelüberwachung",
+                "Tiere",
             ])
             | Q(name__icontains="Veterinär")
             | Q(name__icontains="Veterinärdienst")
@@ -72,7 +74,13 @@ def get_all_city_publicbodies():
             | Q(name__istartswith="Gemeinde ")
             | Q(name__istartswith="Landkreis ")
             | Q(name__istartswith="Landratsamt ")
-            | Q(categories__name__in=["Stadtverwaltung", "Kommunalverwaltung"])
+            | Q(
+                categories__name__in=[
+                    "Stadtverwaltung",
+                    "Kommunalverwaltung",
+                    "Zentrale Verwaltung",
+                ]
+            )
         )
         .distinct()
     )
