@@ -146,12 +146,28 @@ def make_request_url(place, publicbody):
         subject = "Kontrollbericht zu {name}".format(name=place["name"])
     if len(subject) > 250:
         subject = subject[:250] + "..."
+    name = place.get("name") or "Landwirtschaftlicher Betrieb"
+    address = place.get("address") or ""
+    lat = place.get("lat")
+    lng = place.get("lng")
+    coordinate_text = (
+        f"{lat:.6f}, {lng:.6f}" if lat is not None and lng is not None else ""
+    )
+    address_lines = []
+    if address:
+        address_lines.append(address)
+    if not place.get("housenumber") and coordinate_text:
+        if not address or address == coordinate_text:
+            address_lines = [f"Lat/Lon: {coordinate_text}"]
+        else:
+            address_lines.append(f"Lat/Lon: {coordinate_text}")
+    address_block = "\n".join(address_lines)
     body = """{q1}
 {name}
-{address}
+{address_block}
 
 {q2}
-""".format(q1=Q1, q2=Q2, **place)
+""".format(q1=Q1, name=name, address_block=address_block, q2=Q2)
     ref = ("animal:%s" % place["ident"]).encode("utf-8")
     query = {
         "subject": subject.encode("utf-8"),

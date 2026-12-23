@@ -93,22 +93,19 @@ class AmenityVenueProvider(BaseVenueProvider):
         return [self.extract_result(r) for r in results]
 
     def extract_result(self, r):
-        name = r.name
-        if not name:
-            address = r.address
-            if address:
-                name = address.replace("\n", ", ")
-            elif r.geo:
-                lng, lat = r.geo.coords
-                name = f"{lat:.5f}, {lng:.5f}"
-            else:
-                name = "Tierhaltungsbetrieb"
+        lat = r.geo.coords[1]
+        lng = r.geo.coords[0]
+        name = r.name or "Landwirtschaftlicher Betrieb"
+        address = r.address
+        if not address:
+            address = f"{lat:.6f}, {lng:.6f}"
         return {
             "ident": "%s:%s" % (self.name, r.ident),
-            "lat": r.geo.coords[1],
-            "lng": r.geo.coords[0],
+            "lat": lat,
+            "lng": lng,
             "name": name,
-            "address": r.address,
+            "address": address,
+            "housenumber": r.housenumber,
             "city": r.city,
             "category": r.category,
         }
