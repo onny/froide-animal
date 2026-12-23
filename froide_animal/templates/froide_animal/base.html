@@ -9,9 +9,11 @@
 {% endblock %}
 
 {% block body_tag %}
+  {% include "froide_animal/header.html" %}
   <main class="main" id="main">
     {% block body %}{% block main %}{% endblock %}{% endblock %}
   </main>
+  {% include "froide_animal/footer.html" %}
   <script type="module" src="{% static 'animal/animal.js' %}"></script>
   <script type="module" src="{% static 'animal/main.js' %}"></script>
 {% endblock %}

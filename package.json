@@ -31,7 +31,9 @@
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "leaflet": "^1.9.4",
     "vue": "^3.2.47",
-    "vue3-slide-up-down": "^1.2.5"
+    "vue3-slide-up-down": "^1.2.5",
+    "@maplibre/maplibre-gl-leaflet": "^0.1.4",
+    "maplibre-gl": "^6.23.1"
   },
   "peerDependencies": {
     "froide": "github:okfde/froide"

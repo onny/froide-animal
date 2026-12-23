@@ -170,10 +170,6 @@
                 :max-bounds="maxBounds"
                 @ready="mapReady"
               >
-                <LTileLayer
-                  :url="tileUrl"
-                  :attribution="tileProvider.attribution"
-                />
                 <LControlZoom position="bottomright" />
                 <LControl position="bottomleft">
                   <ul class="color-legend shadow">
@@ -360,6 +356,8 @@
 import * as L from 'leaflet/dist/leaflet-src.esm'
 
 import 'leaflet/dist/leaflet.css'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import maplibreGL from '@maplibre/maplibre-gl-leaflet'
 
 import bbox from '@turf/bbox'
 import {
@@ -369,7 +367,6 @@ import {
   LMap,
   LMarker,
   LPopup,
-  LTileLayer,
   LTooltip
 } from '@vue-leaflet/vue-leaflet'
 import Modal from 'bootstrap/js/dist/modal'
@@ -471,7 +468,6 @@ export default {
   },
   components: {
     LMap,
-    LTileLayer,
     LIcon,
     LControlZoom,
     LControl,
@@ -601,11 +597,7 @@ export default {
         riseOnHover: true
       },
       colorMode: getColorMode(),
-      tileProvider: {
-        name: 'Carto',
-        attribution:
-          '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attribution">CARTO</a>'
-      }
+      baseLayer: null
     }
   },
   created() {
@@ -633,10 +625,9 @@ export default {
     map() {
       return this.$refs.map.leafletObject
     },
-    tileUrl() {
-      return `https://{s}.basemaps.cartocdn.com/rastertiles/${
-        this.colorMode
-      }_all/{z}/{x}/{y}${L.Browser.retina ? '@2x' : ''}.png?key=cb1_2n7i_1_5aa3a7088d21f7ccc61aaf96`
+    mapStyle() {
+      const style = this.colorMode === 'dark' ? 'dark' : 'liberty'
+      return `https://tiles.openfreemap.org/styles/${style}`
     },
     currentUrl() {
       let url = `${this.config.appUrl}?latlng=${this.center[0]},${this.center[1]}`
@@ -746,6 +737,9 @@ export default {
   methods: {
     mapReady() {
       this.map.attributionControl.setPrefix('')
+      this.baseLayer = maplibreGL({
+        style: this.mapStyle
+      }).addTo(this.map)
       this.map.on('zoomend', () => {
         this.mapHasMoved()
         this.recordMapPosition()
@@ -1286,6 +1280,15 @@ export default {
     onlyRequested(newVal) {
       if (newVal) {
         this.search({ queryStart: true })
+      }
+    },
+    colorMode() {
+      if (!this.baseLayer) {
+        return
+      }
+      const glMap = this.baseLayer.getMaplibreMap()
+      if (glMap) {
+        glMap.setStyle(this.mapStyle)
       }
     }
   }
